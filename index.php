@@ -21,6 +21,7 @@ catch(Exception $e)
 </head>
 
 <body>
+	<h2 style="text-align:center">Bookstore - deploy tu dong bang GitHub Actions (cap nhat 14:16 14/12/2026)</h2>
 	<div id="container">
     	<?php
 		$sql="select * from sach ";
