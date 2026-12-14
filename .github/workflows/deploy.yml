@@ -1,0 +1,48 @@
+# CI/CD: moi lan push len nhanh main -> kiem tra cu phap PHP va deploy bookstore len hosting qua FTP
+name: Deploy PHP Bookstore
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay source code
+        uses: actions/checkout@v4
+
+      - name: Kiem tra cu phap PHP (PHP 5.6)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '5.6'
+      - run: find . -name "*.php" -not -path "./.git/*" -print0 | xargs -0 -n1 php -l
+
+      - name: Tao config.php cho hosting tu GitHub Secrets
+        run: |
+          cat > config.php <<'EOF'
+          <?php
+          define("HOST", "${{ secrets.DB_HOST }}");
+          define("DATABASE", "${{ secrets.DB_NAME }}");
+          define("USERNAME", "${{ secrets.DB_USER }}");
+          define("PASSWORD", "${{ secrets.DB_PASS }}");
+          EOF
+
+      - name: Deploy len hosting qua FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            docker/**
+            database/**
+            docker-compose.yml
+            .dockerignore
+            README.md
