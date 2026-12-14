@@ -1,5 +1,6 @@
 # Moi truong dong nhat cho team phat trien bookstore: Nginx + PHP 5.6 + MySQL 8
 # Chay:  docker compose up -d --build   ->  mo http://localhost:8080
+# Team chi can keo image co san: docker compose pull && docker compose up -d
 # DOCKERHUB_USER: ten tai khoan Docker Hub (dung khi push image)
 
 services:
@@ -7,7 +8,7 @@ services:
     build:
       context: .
       dockerfile: docker/nginx/Dockerfile
-    image: ${DOCKERHUB_USER:-local}/bookstore-nginx:latest
+    image: ${DOCKERHUB_USER:-levisiba}/bookstore-nginx:latest
     container_name: bookstore_nginx
     ports:
       - "8080:80"
@@ -20,7 +21,7 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
-    image: ${DOCKERHUB_USER:-local}/bookstore-php:latest
+    image: ${DOCKERHUB_USER:-levisiba}/bookstore-php:latest
     container_name: bookstore_php
     environment:
       DB_HOST: mysql
