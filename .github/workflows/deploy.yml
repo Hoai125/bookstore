@@ -23,10 +23,10 @@ jobs:
         run: |
           cat > config.php <<'EOF'
           <?php
-          define("HOST", "${{ secrets.DB_HOST }}");
-          define("DATABASE", "${{ secrets.DB_NAME }}");
-          define("USERNAME", "${{ secrets.DB_USER }}");
-          define("PASSWORD", "${{ secrets.DB_PASS }}");
+          define("HOST", trim('${{ secrets.DB_HOST }}'));
+          define("DATABASE", trim('${{ secrets.DB_NAME }}'));
+          define("USERNAME", trim('${{ secrets.DB_USER }}'));
+          define("PASSWORD", trim('${{ secrets.DB_PASS }}'));
           EOF
 
       - name: Deploy len hosting qua FTP
